@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Plus, Search, Trash2 } from 'lucide-react';
 import { Modal, CategoryBadge } from './ui';
 import { useProducts, useStockLevels } from '@/lib/queries';
@@ -163,6 +163,10 @@ export function ProductPicker({
   onPick: (p: Product) => void;
 }) {
   const [q, setQ] = useState('');
+  // Start every opening with an empty search.
+  useEffect(() => {
+    if (open) setQ('');
+  }, [open]);
   const list = useMemo(() => {
     const term = q.trim().toLowerCase();
     return products
