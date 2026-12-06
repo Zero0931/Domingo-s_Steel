@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Compatibility notes (see CLAUDE.md):
+  - No flex `gap` (Safari < 14.1). Use space-x/space-y or grid gap.
+  - No `inset` shorthand; use top/right/bottom/left.
+  - Animate only transform/opacity.
+*/
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    min-height: 100vh;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+  }
+  /* 16px inputs stop iOS from zooming on focus */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+  :focus-visible {
+    outline: 2px solid #c81e1e;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-steel-200 bg-white shadow-sm;
+  }
+  .btn {
+    @apply inline-flex min-h-[44px] select-none items-center justify-center rounded-lg px-4 text-sm font-semibold transition duration-150 ease-out;
+    -webkit-user-select: none;
+  }
+  .btn:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+  .btn:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+  .btn > * + * {
+    margin-left: 0.5rem;
+  }
+  .btn-primary {
+    @apply btn bg-brand-700 text-white hover:bg-brand-800;
+  }
+  .btn-secondary {
+    @apply btn border border-steel-300 bg-white text-steel-800 hover:bg-steel-50;
+  }
+  .btn-ghost {
+    @apply btn text-steel-700 hover:bg-steel-100;
+  }
+  .btn-danger {
+    @apply btn border border-red-200 bg-white text-red-700 hover:bg-red-50;
+  }
+  .btn-sm {
+    @apply min-h-[36px] px-3 text-xs;
+  }
+  .input {
+    @apply block min-h-[44px] w-full min-w-0 rounded-lg border border-steel-300 bg-white px-3 py-2 text-steel-900 placeholder-steel-400 transition-colors duration-150 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100;
+  }
+  .input[aria-invalid='true'] {
+    @apply border-red-500 ring-2 ring-red-100;
+  }
+  .label {
+    @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-steel-600;
+  }
+  .chip {
+    @apply inline-flex max-w-full items-center whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold;
+  }
+  .skeleton {
+    @apply animate-shimmer rounded-md;
+    background: linear-gradient(90deg, #eceef1 0px, #f6f7f8 120px, #eceef1 240px);
+    background-size: 800px 100%;
+  }
+  .page {
+    @apply animate-fade-in;
+  }
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
